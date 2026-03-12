@@ -1,0 +1,20 @@
+Rahul Mehta: Hello Vardman, welcome. Can you start by telling me about yourself?
+Vardman Sidhu: Sure, I am an iOS developer with 3 years of experience building apps using Swift and UIKit. I have worked on payment integrations, video calling features, and push notifications using Firebase.
+Rahul Mehta: Great. Can you explain the difference between frame and bounds in UIKit?
+Vardman Sidhu: Frame is the position and size of a view relative to its superview coordinate system. Bounds is the position and size relative to its own coordinate system. When you animate or transform a view, bounds stays the same but frame can change.
+Rahul Mehta: How does Auto Layout work internally?
+Vardman Sidhu: Auto Layout uses a constraint-based system. Each constraint is a linear equation describing the relationship between two view attributes. The layout engine solves these equations using Cassowary algorithm to calculate frames at runtime.
+Rahul Mehta: What is the difference between weak and unowned references?
+Vardman Sidhu: Both avoid strong reference cycles. Weak is optional and becomes nil when the object is deallocated. Unowned is non-optional and assumes the object will always be alive. Using unowned on a deallocated object causes a crash.
+Rahul Mehta: How do you manage dependencies in an iOS project?
+Vardman Sidhu: I use Swift Package Manager for most dependencies. I have also used CocoaPods. SPM is preferred because it is integrated into Xcode and does not require a separate tool.
+Rahul Mehta: Can you explain GCD and how you use it?
+Vardman Sidhu: GCD is Grand Central Dispatch. It manages concurrent operations using queues. I use DispatchQueue.main for UI updates and DispatchQueue.global for background tasks like network calls or heavy computation.
+Rahul Mehta: What is a retain cycle and how do you fix it?
+Vardman Sidhu: A retain cycle is when two objects hold strong references to each other and neither gets deallocated. I fix it by using weak self in closures and delegates. I also use Instruments Leaks tool to detect them.
+Rahul Mehta: How do you handle API errors gracefully in your app?
+Vardman Sidhu: I use a Result type with custom error enums. Each network layer function returns Result success or failure. In the UI layer I show appropriate error messages using alerts or inline error states depending on severity.
+Rahul Mehta: What is the difference between synchronous and asynchronous tasks?
+Vardman Sidhu: Synchronous tasks block the current thread until completion. Asynchronous tasks run in background and call back when done. I use async await for clean asynchronous code without callback nesting.
+Rahul Mehta: Do you have any questions for me?
+Vardman Sidhu: Yes, what does the typical sprint cycle look like on your team and how are code reviews handled?

@@ -1,0 +1,10 @@
+Rahul Mehta: Hi Vardman, thanks for joining today.
+Vardman Sidhu: Thank you, happy to be here.
+Rahul Mehta: Can you explain memory management in Swift?
+Vardman Sidhu: Swift uses ARC, Automatic Reference Counting. We use weak and unowned to avoid retain cycles.
+Rahul Mehta: Have you worked with async await in Swift?
+Vardman Sidhu: Yes I have used async await for API calls in my projects.
+Rahul Mehta: How do you set up a CI/CD pipeline in Jenkins?
+Vardman Sidhu: I have not worked much with Jenkins but I know it is used for automation.
+Rahul Mehta: What is a neural network?
+Vardman Sidhu: A neural network is a machine learning model inspired by the human brain.

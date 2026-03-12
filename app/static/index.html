@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fair Interview Analyzer</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; }
+        .container { max-width: 860px; margin: 40px auto; padding: 0 20px; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 8px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 30px; font-size: 14px; }
+        .card { background: white; border-radius: 12px; padding: 28px; margin-bottom: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-size: 13px; font-weight: 600; color: #555; }
+        input, select { padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; outline: none; }
+        button { width: 100%; padding: 14px; background: #2c3e50; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+        button:hover { background: #3498db; }
+        button:disabled { background: #aaa; cursor: not-allowed; }
+        .scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+        .score-card { background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .score-card .value { font-size: 36px; font-weight: 700; margin-bottom: 4px; }
+        .score-card .label { font-size: 12px; color: #7f8c8d; text-transform: uppercase; }
+        .summary-box { background: #f8f9fa; border-left: 4px solid #3498db; padding: 16px 20px; line-height: 1.7; font-size: 14px; white-space: pre-wrap; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th { background: #2c3e50; color: white; padding: 10px 12px; text-align: left; }
+        td { padding: 10px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+        .badge { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .badge-SE { background: #d6eaf8; color: #1a5276; }
+        .badge-DevOps { background: #fdebd0; color: #784212; }
+        .badge-DS { background: #e8daef; color: #6c3483; }
+        .badge-General { background: #eaecee; color: #555; }
+        .badge-yes { background: #d5f5e3; color: #1e8449; }
+        .badge-no { background: #fadbd8; color: #922b21; }
+        .hire { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 20px; display: inline-block; }
+        .hire-Hire { background: #d5f5e3; color: #1e8449; }
+        .hire-Maybe { background: #fef9e7; color: #b7950b; }
+        .hire-No { background: #fadbd8; color: #922b21; }
+        .hire-Inconclusive { background: #eaf2ff; color: #2874a6; }
+        .score-high { color: #1e8449; font-weight: 700; }
+        .score-mid { color: #b7950b; font-weight: 700; }
+        .score-low { color: #922b21; font-weight: 700; }
+        .spinner { text-align: center; padding: 20px; color: #7f8c8d; font-size: 14px; }
+        .error { background: #fadbd8; color: #922b21; padding: 14px; border-radius: 8px; margin-top: 16px; }
+        h2 { font-size: 17px; color: #2c3e50; margin-bottom: 16px; }
+        #result { display: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Fair Interview Analyzer</h1>
+    <p class="subtitle">AI-powered interview assessment for candidates and interviewers</p>
+    <div class="card">
+        <h2>Upload Interview Transcript</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Interviewer Name</label>
+                <input type="text" id="interviewer_name" placeholder="e.g. Rahul Mehta" />
+            </div>
+            <div class="form-group">
+                <label>Candidate Name</label>
+                <input type="text" id="candidate_name" placeholder="e.g. Vardman Sidhu" />
+            </div>
+            <div class="form-group">
+                <label>Applied Role</label>
+                <input type="text" id="applied_role" placeholder="e.g. iOS Software Engineer" />
+            </div>
+            <div class="form-group">
+                <label>Candidate Level</label>
+                <select id="candidate_level">
+                    <option value="Junior">Junior</option>
+                    <option value="Mid">Mid</option>
+                    <option value="Senior">Senior</option>
+                </select>
+            </div>
+            <div class="form-group full">
+                <label>Transcript File (.txt)</label>
+                <input type="file" id="transcript_file" accept=".txt" />
+            </div>
+        </div>
+        <button id="submitBtn" onclick="submitForm()">Analyze Interview</button>
+        <div id="loading" style="display:none" class="spinner">Analyzing with AI... This may take 5-10 minutes. Please wait.</div>
+        <div id="errorBox" class="error" style="display:none"></div>
+    </div>
+    <div id="result">
+        <div class="scores">
+            <div class="score-card">
+                <div class="value" id="candidateScore">-</div>
+                <div class="label">Candidate Score</div>
+            </div>
+            <div class="score-card">
+                <div class="value" id="interviewerScore">-</div>
+                <div class="label">Interviewer Score</div>
+            </div>
+            <div class="score-card">
+                <div class="value" id="fairnessScore">-</div>
+                <div class="label">Fairness Score</div>
+            </div>
+            <div class="score-card">
+                <div class="value" style="font-size:20px;padding-top:8px" id="hireRec">-</div>
+                <div class="label">Recommendation</div>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Summary</h2>
+            <div class="summary-box" id="summaryText"></div>
+        </div>
+        <div class="card">
+            <h2>Question Analysis</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:25%">Question</th>
+                        <th style="width:25%">Answer</th>
+                        <th>Domain</th>
+                        <th>Level</th>
+                        <th>Relevant</th>
+                        <th>Score</th>
+                        <th>Feedback</th>
+                    </tr>
+                </thead>
+                <tbody id="qaTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script>
+function scoreColor(s) {
+    if (s >= 70) return 'score-high';
+    if (s >= 45) return 'score-mid';
+    return 'score-low';
+}
+function cellColor(s) {
+    if (s >= 7) return 'score-high';
+    if (s >= 5) return 'score-mid';
+    return 'score-low';
+}
+function domainBadge(d) {
+    const map = {"Software Engineering":"SE","DevOps":"DevOps","Data Science":"DS"};
+    const cls = map[d] || "General";
+    return '<span class="badge badge-' + cls + '">' + d + '</span>';
+}
+async function submitForm() {
+    const btn = document.getElementById('submitBtn');
+    const loading = document.getElementById('loading');
+    const errorBox = document.getElementById('errorBox');
+    const result = document.getElementById('result');
+    const fileInput = document.getElementById('transcript_file');
+
+    errorBox.style.display = 'none';
+
+    if (!fileInput.files || fileInput.files.length === 0) {
+        errorBox.textContent = 'Please select a transcript file.';
+        errorBox.style.display = 'block';
+        return;
+    }
+    if (!document.getElementById('interviewer_name').value.trim()) {
+        errorBox.textContent = 'Please enter interviewer name.';
+        errorBox.style.display = 'block';
+        return;
+    }
+    if (!document.getElementById('candidate_name').value.trim()) {
+        errorBox.textContent = 'Please enter candidate name.';
+        errorBox.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    loading.style.display = 'block';
+    result.style.display = 'none';
+
+    const formData = new FormData();
+    formData.append('file', fileInput.files[0]);
+    formData.append('interviewer_name', document.getElementById('interviewer_name').value.trim());
+    formData.append('candidate_name', document.getElementById('candidate_name').value.trim());
+    formData.append('applied_role', document.getElementById('applied_role').value.trim());
+    formData.append('candidate_level', document.getElementById('candidate_level').value);
+
+    try {
+        const res = await fetch('/analyze', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || 'Server error');
+
+        document.getElementById('candidateScore').innerHTML = '<span class="' + scoreColor(data.candidate_score) + '">' + data.candidate_score + '</span><span style="font-size:14px">/100</span>';
+        document.getElementById('interviewerScore').innerHTML = '<span class="' + scoreColor(data.interviewer_score) + '">' + data.interviewer_score + '</span><span style="font-size:14px">/100</span>';
+        document.getElementById('fairnessScore').innerHTML = '<span class="' + scoreColor(data.fairness_score) + '">' + data.fairness_score + '</span><span style="font-size:14px">/100</span>';
+
+        const hireWord = data.hire_recommendation.split(' ')[0];
+        document.getElementById('hireRec').innerHTML = '<span class="hire hire-' + hireWord + '">' + data.hire_recommendation + '</span>';
+        document.getElementById('summaryText').textContent = data.summary;
+
+        const tbody = document.getElementById('qaTable');
+        tbody.innerHTML = '';
+        data.question_analyses.forEach(function(qa) {
+            tbody.innerHTML += '<tr><td>' + qa.question + '</td><td style="font-size:12px;color:#555">' + qa.answer + '</td><td>' + domainBadge(qa.domain) + '</td><td>' + qa.seniority_level + '</td><td><span class="badge badge-' + (qa.is_relevant ? 'yes' : 'no') + '">' + (qa.is_relevant ? 'Yes' : 'No') + '</span></td><td><span class="' + cellColor(qa.answer_score) + '">' + qa.answer_score + '/10</span></td><td style="font-size:12px;color:#555">' + qa.feedback + '</td></tr>';
+        });
+
+        result.style.display = 'block';
+        result.scrollIntoView({ behavior: 'smooth' });
+    } catch(err) {
+        errorBox.textContent = 'Error: ' + err.message;
+        errorBox.style.display = 'block';
+    } finally {
+        btn.disabled = false;
+        loading.style.display = 'none';
+    }
+}
+</script>
+</body>
+</html>

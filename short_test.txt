@@ -1,0 +1,6 @@
+Rahul Mehta: Can you explain how ARC works in Swift?
+Vardman Sidhu: ARC stands for Automatic Reference Counting. Swift tracks references and deallocates objects when count reaches zero.
+Rahul Mehta: How do you handle memory leaks?
+Vardman Sidhu: I use Instruments to detect retain cycles and use weak or unowned references to break them.
+Rahul Mehta: What is the difference between struct and class in Swift?
+Vardman Sidhu: Structs are value types copied on assignment, classes are reference types. Structs are preferred for simple data models.

@@ -1,0 +1,18 @@
+Rahul Mehta: Good morning Vardman, thanks for joining today. Can you briefly introduce yourself?
+Vardman Sidhu: Good morning Rahul. I am Vardman, an iOS developer with around 2 years of experience working with Swift and UIKit. I have built apps involving real-time video calling, payment integrations and push notifications.
+Rahul Mehta: Great. Can you explain how ARC works in Swift and how you handle memory leaks?
+Vardman Sidhu: ARC stands for Automatic Reference Counting. Swift automatically tracks how many references point to an object and deallocates it when the count reaches zero. Memory leaks happen when two objects hold strong references to each other creating a retain cycle. I handle this using weak or unowned references inside closures and delegates.
+Rahul Mehta: Good. Have you used async await in Swift and how does it differ from completion handlers?
+Vardman Sidhu: Yes I have used async await for network calls. It makes the code much cleaner and easier to read compared to nested completion handlers. With async await you write asynchronous code that looks synchronous. Completion handlers can lead to callback hell especially when chaining multiple async operations.
+Rahul Mehta: Can you explain the difference between a struct and a class in Swift?
+Vardman Sidhu: Structs are value types and classes are reference types. When you copy a struct you get a completely independent copy. When you copy a class you get a reference to the same object. Structs are preferred in Swift for simple data models because they are safer and faster. Classes are used when you need inheritance or shared mutable state.
+Rahul Mehta: Have you worked with UICollectionView and how do you handle dynamic cell sizing?
+Vardman Sidhu: Yes I have used UICollectionView extensively. For dynamic cell sizing I use UICollectionViewFlowLayout and set estimatedItemSize to UICollectionViewFlowLayout.automaticSize. Inside the cell I make sure the constraints are set properly so auto layout can calculate the size. I have also implemented custom layouts for carousel style UIs.
+Rahul Mehta: How do you implement push notifications using Firebase in iOS?
+Vardman Sidhu: I integrate Firebase Cloud Messaging by adding the GoogleService-Info.plist and configuring AppDelegate. I register for remote notifications using UNUserNotificationCenter and pass the device token to FCM. For handling foreground notifications I implement the userNotificationCenter willPresent delegate method. I have also handled deep linking from notifications using custom URL schemes.
+Rahul Mehta: What is gradient descent in machine learning?
+Vardman Sidhu: Gradient descent is an optimization algorithm used to minimize a loss function in machine learning. It works by iteratively moving in the direction of the negative gradient. I have basic knowledge of it from college but I have not applied it in my work as iOS developer.
+Rahul Mehta: How would you set up a Kubernetes cluster from scratch?
+Vardman Sidhu: I am not very familiar with Kubernetes as it is mostly a DevOps area. I know it is used for container orchestration and managing microservices but I have not worked with it hands on.
+Rahul Mehta: Great, that covers everything. Do you have any questions for me?
+Vardman Sidhu: Yes, what does the typical sprint cycle look like in your team and what iOS projects would I be working on initially?
