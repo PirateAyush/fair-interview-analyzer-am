@@ -1,9 +1,13 @@
-import requests
-import json
-import time
+# import requests
+# import json
+# import time
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-MODEL = "llama3"
+# OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
+# MODEL = "llama3"
+
+# POST DEPLOYMENT
+import json
+from app.llm import call_llm
 
 GREETING_PATTERNS = [
     "thank", "hello", "hi ", "good morning", "good afternoon",
@@ -79,35 +83,19 @@ Respond ONLY with this JSON (no extra text):
 
     for attempt in range(3):
         try:
-            response = requests.post(OLLAMA_URL, json=payload, timeout=300)
-            raw = response.json().get("response", "").strip()
-
-            if not raw:
-                print(f"[Classifier] Empty response, retrying ({attempt+1}/3)...")
-                time.sleep(2)
-                continue
-
+            raw = call_llm(prompt)
             start = raw.find("{")
             end = raw.rfind("}") + 1
-
             if start == -1 or end == 0:
-                print(f"[Classifier] No JSON found, retrying ({attempt+1}/3)...")
-                time.sleep(2)
-                continue
-
+                return {"domain": "Unknown", "seniority_level": "Mid", "is_relevant": False, "is_technical": False}
             result = json.loads(raw[start:end])
-
             if result.get("is_technical") and result.get("seniority_level") == "NA":
                 result["seniority_level"] = "Mid"
-
             return result
-
-        except json.JSONDecodeError:
-            print(f"[Classifier] JSON parse error, retrying ({attempt+1}/3)...")
-            time.sleep(2)
         except Exception as e:
             print(f"[Classifier Error] {e}")
-            time.sleep(2)
+            return {"domain": "Unknown", "seniority_level": "Mid", "is_relevant": False, "is_technical": False}
+
 
     return {"domain": "Unknown", "seniority_level": "Mid", "is_relevant": False, "is_technical": False}
 

@@ -4,3 +4,4 @@ sentence-transformers==5.2.3
 python-multipart==0.0.22
 pydantic>=2.7.0
 requests
+groq

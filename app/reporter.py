@@ -1,8 +1,11 @@
-import requests
-import json
+# import requests
+# import json
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-MODEL = "llama3"
+# OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
+# MODEL = "llama3"
+
+# POST DEPLOYMENT
+from app.llm import call_llm
 
 def get_hire_recommendation(candidate_score: float, fairness_score: float) -> str:
     if fairness_score < 40:
@@ -54,8 +57,7 @@ Be direct and professional. No bullet points."""
     payload = {"model": MODEL, "prompt": prompt, "stream": False}
 
     try:
-        response = requests.post(OLLAMA_URL, json=payload, timeout=120)
-        summary = response.json().get("response", "").strip()
+        summary = call_llm(prompt)
     except Exception as e:
         print(f"[Reporter Error] {e}")
         summary = "Could not generate summary."
